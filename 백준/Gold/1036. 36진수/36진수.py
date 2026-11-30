@@ -1,16 +1,6 @@
-def dec2digit36(n:str) -> int:
-    x = ord(e)
-    if x <= 57:
-        x = x-48
-    else:
-        x = x-55
-
-    return x
-    
-
 N = int(input())
 
-nums = [[0 for _ in range(51)]for _ in range(36)]
+nums = [0 for _ in range(36)]
 total = 0
 
 for i in range(N):
@@ -18,25 +8,14 @@ for i in range(N):
 
     exp = 0
     for e in n36[::-1]:
-        x = dec2digit36(e)
-        nums[x][exp] += 1
+        x = int(e, 36)
+        nums[x] += 36**exp
         total += x*(36**exp)
         exp+= 1
 
 k = int(input())
 
-m = []
-for x in range(0, 36):
-    tmp = total
-
-    for idx, n in enumerate(nums[x]):
-        tmp += (36**idx) * (35-x) * n
-    
-    m.append([x, tmp-total])
-
-
-m.sort(key=lambda x: x[1], reverse=True)
-extra = sum([e[1] for e in m[:k]])
+extra = sum(sorted([(35-x)*nums[x] for x in range(36) if nums[x] != 0], reverse=True)[:k])
 
 total += extra
 
